@@ -43,7 +43,10 @@ export class BadgesManage {
 
   getBadges = async (req: Request, res: Response) => {
     try {
-      const dataBadges = await db.select().from(badges).where(eq(badges.status, "active"));
+      const dataBadges = await db
+        .select()
+        .from(badges)
+        .where(eq(badges.status, "active"));
       if (dataBadges.length == 0) {
         return res.status(404).json({
           success: false,
@@ -66,7 +69,7 @@ export class BadgesManage {
 
   deleteBadges = async (req: Request, res: Response) => {
     try {
-      const {badges_id} = req.params;
+      const { badges_id } = req.params;
       const isExist = await db
         .select()
         .from(badges)
@@ -80,9 +83,12 @@ export class BadgesManage {
         });
       }
 
-      await db.update(badges).set({
-        status: "inActive",
-      });
+      await db
+        .update(badges)
+        .set({
+          status: "inActive",
+        })
+        .where(eq(badges.badges_id, Number(badges_id)));
 
       return res.status(200).json({
         success: true,
@@ -90,7 +96,7 @@ export class BadgesManage {
       });
     } catch (error) {
       console.log(error);
-      
+
       return res.status(500).json({
         success: false,
         message: "internal server error",
@@ -100,8 +106,8 @@ export class BadgesManage {
 
   editBadges = async (req: Request, res: Response) => {
     try {
-      const {badges_id} = req.params
-      const {color, description, logo, status } = req.body;
+      const { badges_id } = req.params;
+      const { color, description, logo, status } = req.body;
       const isExist = await db
         .select()
         .from(badges)
@@ -121,7 +127,7 @@ export class BadgesManage {
           color: color,
           description: description,
           logo: logo,
-          status : status
+          status: status,
         })
         .where(eq(badges.badges_id, Number(badges_id)));
 
@@ -131,7 +137,7 @@ export class BadgesManage {
       });
     } catch (error) {
       console.log(error);
-      
+
       return res.status(500).json({
         success: false,
         message: "internal server error",
