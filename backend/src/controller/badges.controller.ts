@@ -1,6 +1,6 @@
-import { db } from "../config/db.js";
+import { db } from "../config/db";
 import { Request, Response } from "express";
-import { aboutMe, badges, mpThree } from "../config/schema.js";
+import { aboutMe, badges, mpThree } from "../config/schema";
 import { eq } from "drizzle-orm";
 
 export class BadgesManage {

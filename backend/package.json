@@ -7,7 +7,7 @@
     "build": "tsc",
     "push": "npx drizzle-kit push",
     "studio": "npx drizzle-kit studio",
-    "dev": "nodemon --exec tsx src/index.ts",
+    "dev": "nodemon src/index.ts",
     "start": "nodemon dist/index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },

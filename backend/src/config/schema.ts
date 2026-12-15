@@ -12,6 +12,7 @@ export const status = pgEnum("status", ["active", "inActive"]);
 export const mpThree = pgTable("mp_three", {
   mp_id: integer().primaryKey().generatedAlwaysAsIdentity().notNull(),
   status: status().default("inActive").notNull(),
+  title: varchar({ length: 255 }).notNull(),
   record: text(),
 });
 
