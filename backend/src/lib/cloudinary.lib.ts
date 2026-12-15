@@ -1,20 +1,42 @@
 import cloudinary from "../config/cloudinary";
-export const uploadImage = async (imagePath : any) => {
 
-    // Use the uploaded file's name as the asset's public ID and 
-    // allow overwriting the asset with new versions
-    const options = {
-      use_filename: true,
-      unique_filename: false,
-      overwrite: true,
-    };
+export const mpThreeUploader = (
+  fileBuffer: Buffer,
+): Promise<{ secure_url: string }> => {
+  return new Promise((resolve, reject) => {
+    const uploadStream = cloudinary.uploader.upload_stream(
+      {
+        folder: "portofolio-2026/mp_three",
+        resource_type: "video",
+      },
+      (error, result) => {
+        if (error || !result) return reject(error);
+        resolve({
+          secure_url: result.secure_url,
+        });
+      },
+    );
+    uploadStream.end(fileBuffer);
+  });
+};
 
-    try {
-      // Upload the image
-      const result = await cloudinary.uploader.upload(imagePath, options);
-      console.log(result);
-      return result.public_id;
-    } catch (error) {
-      console.error(error);
-    }
+export const imageUploader = (
+  fileBuffer: Buffer,
+): Promise<{ secure_url: string; public_id: string }> => {
+  return new Promise((resolve, reject) => {
+    const uploadStream = cloudinary.uploader.upload_stream(
+      {
+        folder: "portofolio-2026/about",
+        resource_type: "image",
+      },
+      (error, result) => {
+        if (error || !result) return reject(error);
+        resolve({
+          secure_url: result.secure_url,
+          public_id: result.public_id,
+        });
+      },
+    );
+    uploadStream.end(fileBuffer);
+  });
 };

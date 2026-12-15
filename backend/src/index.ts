@@ -1,5 +1,6 @@
 import express from "express";
 import badges from "./router/badges.routes";
+import audio from "./router/audio.routes";
 const PORT = 8000;
 const app = express();
 
@@ -13,6 +14,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/badges", badges);
+app.use("/audio", audio);
 
 app.listen(PORT, () => {
   console.log(`listen on http://localhost:${PORT}`);
