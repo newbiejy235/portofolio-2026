@@ -57,6 +57,103 @@ export class AudioManagement {
       });
     }
   };
+
+  getAudio = async (req: Request, res: Response) => {
+    try {
+      const result = await db.select().from(mpThree);
+      if (result.length == 0) {
+        return res.status(404).json({
+          success: false,
+          message: "data masih kosong, upload audio dulu",
+        });
+      }
+
+      return res.status(200).json({
+        success: true,
+        message: "berhasil mendapatkan data audio",
+        data: result,
+      });
+    } catch (error) {
+      return res.status(500).json({
+        success: false,
+        message: "Internal server error",
+      });
+    }
+  };
+
+  editAudio = async (req: Request, res: Response) => {
+    try {
+      const { mp_id } = req.params;
+      const { title, status } = req.body;
+      const isExist = await db
+        .select()
+        .from(mpThree)
+        .where(eq(mpThree.mp_id, Number(mp_id)))
+        .limit(1);
+
+      if (isExist.length == 0) {
+        return res.status(404).json({
+          success: false,
+          message: "mpThree tidak ditemukan",
+        });
+      }
+
+      let audioUrl: string | undefined;
+
+      if (!req.file) {
+        try {
+          const [existData] = await db
+            .select()
+            .from(mpThree)
+            .where(eq(mpThree.mp_id, Number(mp_id)))
+            .limit(1);
+
+          await db
+            .update(mpThree)
+            .set({
+              title: title,
+              record: existData.record,
+              status: status,
+            })
+            .where(eq(mpThree.mp_id, Number(mp_id)));
+
+          return res.status(200).json({
+            success: true,
+            message: "berhasil edit mpThree",
+          });
+        } catch (error) {
+          return res.status(500).json({
+            success: false,
+            message: "gagall edit audio",
+          });
+        }
+      }
+
+      const audioUpload = await mpThreeUploader(req.file!.buffer);
+      audioUrl = audioUpload.secure_url;
+
+      await db
+        .update(mpThree)
+        .set({
+          title: title,
+          record: audioUrl,
+          status: status,
+        })
+        .where(eq(mpThree.mp_id, Number(mp_id)));
+
+      return res.status(200).json({
+        success: true,
+        message: "berhasil edit mpThree",
+      });
+    } catch (error) {
+      console.log(error);
+
+      return res.status(500).json({
+        success: false,
+        message: "internal server error",
+      });
+    }
+  };
 }
 
 export default new AudioManagement();

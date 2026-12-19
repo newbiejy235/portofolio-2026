@@ -5,7 +5,7 @@ const storage = multer.memoryStorage();
 export const uploadMpThree = multer({
   storage,
   limits: {
-    fileSize: 5 * 1024 * 1024,
+    fileSize: 10 * 1024 * 1024,
   },
   fileFilter(_req, file, callback) {
     if (file.mimetype.startsWith("audio/")) {
