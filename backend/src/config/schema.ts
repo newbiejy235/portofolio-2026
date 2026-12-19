@@ -30,4 +30,5 @@ export const aboutMe = pgTable("about", {
   description: varchar({ length: 255 }).notNull(),
   img_url: text().notNull(),
   publicId: text().notNull(),
+  status: status().default("inActive").notNull(),
 });
