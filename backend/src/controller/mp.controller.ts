@@ -1,9 +1,10 @@
 import { db } from "../config/db";
 import { Request, Response } from "express";
 import { mpThree } from "../config/schema";
-import { eq } from "drizzle-orm";
+import { eq, exists } from "drizzle-orm";
 import cloudinary from "../config/cloudinary";
 import { mpThreeUploader } from "../lib/cloudinary.lib";
+import { deleteUploaderAudio } from "../lib/cloudinary.lib";
 
 export class AudioManagement {
   addAudio = async (req: Request, res: Response) => {
@@ -23,6 +24,7 @@ export class AudioManagement {
       }
 
       let audioUrl: string | undefined;
+      let public_id: string | undefined;
 
       if (!req.file) {
         return res.status(400).json({
@@ -33,10 +35,12 @@ export class AudioManagement {
 
       const audioUpload = await mpThreeUploader(req.file.buffer);
       audioUrl = audioUpload.secure_url;
+      public_id = audioUpload.public_id;
 
       await db.insert(mpThree).values({
         title: title,
         record: audioUrl,
+        publicId: public_id,
       });
 
       const result = await db
@@ -51,6 +55,8 @@ export class AudioManagement {
         data: result,
       });
     } catch (error) {
+      console.log(error);
+
       return res.status(500).json({
         success: false,
         message: "Internal server error",
@@ -85,13 +91,13 @@ export class AudioManagement {
     try {
       const { mp_id } = req.params;
       const { title, status } = req.body;
-      const isExist = await db
+      const [isExist] = await db
         .select()
         .from(mpThree)
         .where(eq(mpThree.mp_id, Number(mp_id)))
         .limit(1);
 
-      if (isExist.length == 0) {
+      if (!isExist) {
         return res.status(404).json({
           success: false,
           message: "mpThree tidak ditemukan",
@@ -99,6 +105,7 @@ export class AudioManagement {
       }
 
       let audioUrl: string | undefined;
+      let public_id: string | undefined;
 
       if (!req.file) {
         try {
@@ -113,6 +120,7 @@ export class AudioManagement {
             .set({
               title: title,
               record: existData.record,
+              publicId: existData.publicId,
               status: status,
             })
             .where(eq(mpThree.mp_id, Number(mp_id)));
@@ -131,15 +139,19 @@ export class AudioManagement {
 
       const audioUpload = await mpThreeUploader(req.file!.buffer);
       audioUrl = audioUpload.secure_url;
+      public_id = audioUpload.public_id;
 
       await db
         .update(mpThree)
         .set({
           title: title,
           record: audioUrl,
+          publicId: public_id,
           status: status,
         })
         .where(eq(mpThree.mp_id, Number(mp_id)));
+
+      deleteUploaderAudio(isExist.publicId);
 
       return res.status(200).json({
         success: true,

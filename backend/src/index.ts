@@ -2,6 +2,7 @@ import express from "express";
 import badges from "./router/badges.routes";
 import audio from "./router/audio.routes";
 import image from "./router/image.routes";
+import test from "./test/cloudinary.test";
 const PORT = 8000;
 const app = express();
 
@@ -13,6 +14,8 @@ app.get("/", (req, res) => {
     message: "welcome to my endpoint",
   });
 });
+
+// app.post("/test", test); //untuk keperluan testing
 
 app.use("/badges", badges);
 app.use("/audio", audio);

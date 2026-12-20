@@ -4,6 +4,7 @@ import { aboutMe } from "../config/schema";
 import { eq } from "drizzle-orm";
 import cloudinary from "../config/cloudinary";
 import { imageUploader } from "../lib/cloudinary.lib";
+import { deleteUploader } from "../lib/cloudinary.lib";
 
 export class ImageManagement {
   addImage = async (req: Request, res: Response) => {
@@ -77,13 +78,13 @@ export class ImageManagement {
     try {
       const { about_id } = req.params;
       const { title, description, status } = req.body;
-      const isExist = await db
+      const [isExist] = await db
         .select()
         .from(aboutMe)
         .where(eq(aboutMe.about_id, Number(about_id)))
         .limit(1);
 
-      if (isExist.length == 0) {
+      if (!isExist) {
         return res.status(404).json({
           success: false,
           message: "aboutMe tidak ditemukan",
@@ -138,6 +139,8 @@ export class ImageManagement {
           status: status,
         })
         .where(eq(aboutMe.about_id, Number(about_id)));
+
+      deleteUploader(isExist.publicId);
 
       return res.status(200).json({
         success: true,
