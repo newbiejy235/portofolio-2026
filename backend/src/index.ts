@@ -3,10 +3,17 @@ import badges from "./router/badges.routes";
 import audio from "./router/audio.routes";
 import image from "./router/image.routes";
 import test from "./test/cloudinary.test";
+import cors from "cors";
 const PORT = 8000;
 const app = express();
 
 app.use(express.json());
+app.use(
+  cors({
+    origin: "http://localhost:3000",
+    methods: ["GET", "POST", "PUT", "DELETE"],
+  }),
+);
 
 app.get("/", (req, res) => {
   res.json({
