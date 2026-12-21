@@ -4,6 +4,7 @@ import audio from "./router/audio.routes";
 import image from "./router/image.routes";
 import test from "./test/cloudinary.test";
 import cors from "cors";
+import githubRoutes from "./router/github.route";
 const PORT = 8000;
 const app = express();
 
@@ -23,7 +24,7 @@ app.get("/", (req, res) => {
 });
 
 // app.post("/test", test); //untuk keperluan testing
-
+app.use("/api/github", githubRoutes);
 app.use("/badges", badges);
 app.use("/audio", audio);
 app.use("/images", image);

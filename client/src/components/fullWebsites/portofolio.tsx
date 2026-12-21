@@ -2,6 +2,8 @@ import React from "react";
 import Hero from "../hero";
 import Navigation from "../navigation";
 import AboutMe from "../aboutMe";
+import Github from "../github/github";
+import Stack from "../github/skill";
 
 const Portofolio = () => {
   return (
@@ -10,6 +12,8 @@ const Portofolio = () => {
         <Hero />
         <Navigation />
         <AboutMe />
+        <Github />
+        <Stack/>
       </div>
     </div>
   );
