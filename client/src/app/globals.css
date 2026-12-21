@@ -38,6 +38,10 @@
   }
 }
 
+@theme {
+  --font-jakarta: var(--font-jakarta);
+}
+
 body {
   background: var(--foreground);
   color: var(--background);

@@ -1,0 +1,18 @@
+import React from "react";
+import Hero from "../hero";
+import Navigation from "../navigation";
+import AboutMe from "../aboutMe";
+
+const Portofolio = () => {
+  return (
+    <div className="flex min-h-screen items-center justify-center px-4 py-6 sm:px-6">
+      <div className="w-full max-w-[700px] border border-black/20 space-y-10">
+        <Hero />
+        <Navigation />
+        <AboutMe />
+      </div>
+    </div>
+  );
+};
+
+export default Portofolio;

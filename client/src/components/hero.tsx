@@ -50,20 +50,20 @@ const Hero = () => {
   }, []);
 
   return (
-    <div className="flex flex-col items-start justify-center">
+    <div className="flex flex-col items-start justify-center font-jakarta">
       <HeroBanner />
 
       <div className="xl:mx-10 mx-5 flex flex-col space-y-3">
         {/* Name */}
         <div className="flex items-center gap-2">
-          <h1>ADIF HALIM ALAMSYAH</h1>
+          <h1 className="font-mono">ADIF HALIM ALAMSYAH</h1>
           <PawPrint size={16} color="#000000" strokeWidth={1.25} />
         </div>
 
         {/* Location */}
         <div className="flex items-center gap-2 mb-10">
           <Globe size={16} color="#000000" strokeWidth={1.25} />
-          <p className="text-[12px]">West Java, Indonesia</p>
+          <p className="text-[12px] font-light">West Java, Indonesia</p>
         </div>
 
         {/* Badges */}
@@ -71,7 +71,7 @@ const Hero = () => {
           {badges.map((badge) => (
             <div
               key={badge.badges_id}
-              className="flex items-center gap-1.5 rounded border px-3 py-1"
+              className="flex items-center gap-1.5 rounded border px-3 py-1 font-jakarta"
               style={{
                 borderColor: `${badge.color}`,
                 backgroundColor: `${badge.color}`,
@@ -90,20 +90,20 @@ const Hero = () => {
           ))}
         </div>
 
-        <p className="text-slate-500 text-sm">
+        <p className="font-extralight text-sm">
           Building functional, responsive web apps that blend clean code with
           thoughtful design. <br /> Currently studying at SMK Taruna Bhakti.
         </p>
 
         <div className="flex items-star gap-10 text-3xl mt-10">
+          <a href="https://github.com/newbiejy235">
+            <FontAwesomeIcon icon={faGithub} />
+          </a>
           <a href="https://www.instagram.com/adif_portofolio/">
             <FontAwesomeIcon icon={faInstagram} />
           </a>
           <a href="https://www.linkedin.com/in/adif-halim-alamsyah-283a7340b/">
             <FontAwesomeIcon icon={faLinkedin} />
-          </a>
-          <a href="https://github.com/newbiejy235">
-            <FontAwesomeIcon icon={faGithub} />
           </a>
           <a href={`mailto:${email}?subject=${subject}&body=${body}`}>
             <FontAwesomeIcon icon={faGoogle} />
