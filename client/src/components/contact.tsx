@@ -34,7 +34,7 @@ type Props = {
 
 export default function ContactEnvelope({
   recipient = "Busines@gmail.com",
-  stampSrc,
+  stampSrc ="/f3c3b8743aff5fbeffa1f1aa95c0b794.png",
   sealSrc,
 }: Props) {
   const wrapper = useRef<HTMLDivElement>(null);
