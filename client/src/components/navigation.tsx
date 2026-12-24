@@ -16,7 +16,7 @@ const Navigation = () => {
             className="
       absolute inset-0
       scale-50 rounded-full
-      bg-sky-100 dark:bg-sky-900/40 opacity-0
+      
       transition-all duration-300
       group-hover:scale-150
       group-hover:opacity-100
@@ -42,7 +42,7 @@ const Navigation = () => {
         <p
           className="
     relative text-sm font-medium
-    text-neutral-600 dark:text-neutral-300
+    text-neutral-600 
     transition-colors duration-300
     group-hover:text-purple-500
   "
@@ -73,7 +73,7 @@ const Navigation = () => {
             className="
       absolute inset-0
       scale-50 rounded-full
-      bg-sky-100 dark:bg-sky-900/40 opacity-0
+      
       transition-all duration-300
       group-hover:scale-150
       group-hover:opacity-100
@@ -99,7 +99,7 @@ const Navigation = () => {
         <p
           className="
     relative text-sm font-medium
-    text-neutral-600 dark:text-neutral-300
+    text-neutral-600 
     transition-colors duration-300
     group-hover:text-purple-500
   "
@@ -130,7 +130,7 @@ const Navigation = () => {
             className="
       absolute inset-0
       scale-50 rounded-full
-      bg-sky-100 dark:bg-sky-900/40 opacity-0
+      
       transition-all duration-300
       group-hover:scale-150
       group-hover:opacity-100
@@ -156,7 +156,7 @@ const Navigation = () => {
         <p
           className="
     relative text-sm font-medium
-    text-neutral-600 dark:text-neutral-300
+    text-neutral-600 
     transition-colors duration-300
     group-hover:text-purple-500
   "
