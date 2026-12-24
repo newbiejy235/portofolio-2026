@@ -4,16 +4,22 @@ import Navigation from "../navigation";
 import AboutMe from "../aboutMe";
 import Github from "../github/github";
 import Stack from "../github/skill";
+import ContactCard from "../contact";
+import Footer from "../footer";
 
 const Portofolio = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center px-4 py-6 sm:px-6">
-      <div className="w-full max-w-[700px] border border-black/20 space-y-10">
+    <div className="flex min-h-screen items-center justify-center px-4 py-6 sm:px-6 ">
+      <div className="w-full max-w-[700px] border border-black/20 space-y-10 text-black bg-white">
         <Hero />
         <Navigation />
         <AboutMe />
         <Github />
-        <Stack/>
+        <Stack />
+        <div className="mt-20">
+          <ContactCard />
+        </div>
+        <Footer/>
       </div>
     </div>
   );

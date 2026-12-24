@@ -4,7 +4,7 @@ import Link from "next/link";
 
 const Navigation = () => {
   return (
-    <nav className="flex items-center justify-center border-t border-b p-4 gap-15 ">
+    <nav className="flex items-center justify-center border-t border-b border-black p-4 gap-15 ">
       <Link
         href="/"
         className="group relative flex flex-col items-center gap-2"
