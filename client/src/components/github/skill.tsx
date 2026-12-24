@@ -140,9 +140,9 @@ const categories: SkillCategory[] = [
 
 const Stack = () => {
   return (
-    <section className="w-full px-3 py-5 text-black sm:px-4">
+    <section className="w-full px-3 py-5 text-black dark:text-[#ededed] sm:px-4">
       <div className="w-full space-y-3">
-        <h2 className="border-b border-black pb-2 text-[16px] font-bold ">
+        <h2 className="border-b border-black dark:border-white/25 pb-2 text-[16px] font-bold ">
           Stack
         </h2>
 

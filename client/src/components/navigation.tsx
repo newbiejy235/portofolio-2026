@@ -4,7 +4,7 @@ import Link from "next/link";
 
 const Navigation = () => {
   return (
-    <nav className="flex items-center justify-center border-t border-b border-black p-4 gap-15 ">
+    <nav className="flex items-center justify-center border-t border-b border-black dark:border-white/20 p-4 gap-15 ">
       <Link
         href="/"
         className="group relative flex flex-col items-center gap-2"
@@ -16,7 +16,7 @@ const Navigation = () => {
             className="
       absolute inset-0
       scale-50 rounded-full
-      bg-sky-100 opacity-0
+      bg-sky-100 dark:bg-sky-900/40 opacity-0
       transition-all duration-300
       group-hover:scale-150
       group-hover:opacity-100
@@ -42,7 +42,7 @@ const Navigation = () => {
         <p
           className="
     relative text-sm font-medium
-    text-neutral-600
+    text-neutral-600 dark:text-neutral-300
     transition-colors duration-300
     group-hover:text-purple-500
   "
@@ -54,7 +54,7 @@ const Navigation = () => {
       absolute -bottom-1 left-1/2
       h-[2px] w-0
       -translate-x-1/2
-      rounded-full bg-purple-800
+      rounded-full bg-purple-800 dark:bg-purple-400
       transition-all duration-300 ease-out
       group-hover:w-full
     "
@@ -73,7 +73,7 @@ const Navigation = () => {
             className="
       absolute inset-0
       scale-50 rounded-full
-      bg-sky-100 opacity-0
+      bg-sky-100 dark:bg-sky-900/40 opacity-0
       transition-all duration-300
       group-hover:scale-150
       group-hover:opacity-100
@@ -99,7 +99,7 @@ const Navigation = () => {
         <p
           className="
     relative text-sm font-medium
-    text-neutral-600
+    text-neutral-600 dark:text-neutral-300
     transition-colors duration-300
     group-hover:text-purple-500
   "
@@ -111,7 +111,7 @@ const Navigation = () => {
       absolute -bottom-1 left-1/2
       h-[2px] w-0
       -translate-x-1/2
-      rounded-full bg-purple-800
+      rounded-full bg-purple-800 dark:bg-purple-400
       transition-all duration-300 ease-out
       group-hover:w-full
     "
@@ -130,7 +130,7 @@ const Navigation = () => {
             className="
       absolute inset-0
       scale-50 rounded-full
-      bg-sky-100 opacity-0
+      bg-sky-100 dark:bg-sky-900/40 opacity-0
       transition-all duration-300
       group-hover:scale-150
       group-hover:opacity-100
@@ -156,7 +156,7 @@ const Navigation = () => {
         <p
           className="
     relative text-sm font-medium
-    text-neutral-600
+    text-neutral-600 dark:text-neutral-300
     transition-colors duration-300
     group-hover:text-purple-500
   "
@@ -168,7 +168,7 @@ const Navigation = () => {
       absolute -bottom-1 left-1/2
       h-[2px] w-0
       -translate-x-1/2
-      rounded-full bg-purple-800
+      rounded-full bg-purple-800 dark:bg-purple-400
       transition-all duration-300 ease-out
       group-hover:w-full
     "

@@ -53,11 +53,11 @@ const AboutMe = () => {
 
   return (
     <section
-      className={`${poppins.className} w-full text-black [container-type:inline-size]`}
+      className={`${poppins.className} w-full text-black dark:text-[#ededed] [container-type:inline-size]`}
     >
       <div className="relative mx-auto max-w-[1280px] aspect-[767/431] [--u:calc(min(100cqw,1280px)/767)] [@container(max-width:640px)]:aspect-auto [@container(max-width:640px)]:pb-8 [@container(max-width:640px)]:[--u:calc(100cqw/345)]">
         <div className="absolute left-[calc(55*var(--u))] top-[calc(5*var(--u))] w-[calc(345*var(--u))] h-[calc(425*var(--u))] [@container(max-width:640px)]:relative [@container(max-width:640px)]:left-0 [@container(max-width:640px)]:top-0">
-          <div className="absolute left-[calc(36*var(--u))] top-[calc(25.5*var(--u))] w-[calc(275*var(--u))] h-[calc(374*var(--u))] rotate-[-8.7deg] bg-[#f4f4f4] [box-shadow:calc(5*var(--u))_calc(4*var(--u))_calc(2*var(--u))_#cfbdfc]">
+          <div className="absolute left-[calc(36*var(--u))] top-[calc(25.5*var(--u))] w-[calc(275*var(--u))] h-[calc(374*var(--u))] rotate-[-8.7deg] bg-[#f4f4f4] [box-shadow:calc(5*var(--u))_calc(4*var(--u))_calc(2*var(--u))_#6325FF4D]">
             <div className="absolute -translate-x-1/2 -translate-y-1/2 left-[calc(29*var(--u))] top-[calc(28*var(--u))] w-[calc(31*var(--u))] h-[calc(31*var(--u))] overflow-hidden rounded-full bg-neutral-300">
               {PROFILE.avatarUrl && (
                 <img
@@ -67,7 +67,7 @@ const AboutMe = () => {
                 />
               )}
             </div>
-            <span className="absolute -translate-x-1/2 -translate-y-1/2 left-[calc(90*var(--u))] top-[calc(30*var(--u))] text-[length:calc(8.2*var(--u))] whitespace-nowrap font-semibold">
+            <span className="absolute text-black -translate-x-1/2 -translate-y-1/2 left-[calc(90*var(--u))] top-[calc(30*var(--u))] text-[length:calc(8.2*var(--u))] whitespace-nowrap font-semibold">
               {PROFILE.handle}
             </span>
             <a
@@ -102,7 +102,7 @@ const AboutMe = () => {
               <path d="M5 3h14v18l-7-5-7 5Z" />
             </svg>
 
-            <p className="absolute left-[calc(14*var(--u))] top-[calc(351*var(--u))] text-[length:calc(8.6*var(--u))] m-0 -translate-y-1/2 whitespace-nowrap font-light">
+            <p className="absolute text-black left-[calc(14*var(--u))] top-[calc(351*var(--u))] text-[length:calc(8.6*var(--u))] m-0 -translate-y-1/2 whitespace-nowrap font-light">
               <strong className="font-semibold">{PROFILE.captionName}</strong>{" "}
               {PROFILE.caption}
             </p>

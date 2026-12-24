@@ -51,7 +51,7 @@ const Github = () => {
     .reduce((total, day) => total + day.contributionCount, 0);
 
   const colors: Record<string, string> = {
-    NONE: "#ebedf0",
+    NONE: "var(--gh-none)",
     FIRST_QUARTILE: "#c6f6d5",
     SECOND_QUARTILE: "#86efac",
     THIRD_QUARTILE: "#4ade80",
@@ -59,7 +59,7 @@ const Github = () => {
   };
 
   return (
-    <section className="w-full px-5 py-12 text-neutral-900 sm:px-8">
+    <section className="w-full px-5 py-12 text-neutral-900 dark:text-[#ededed] sm:px-8">
       <div className="mx-auto max-w-[1000px] space-y-6">
         {/* HEADER */}
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -68,7 +68,7 @@ const Github = () => {
               GitHub Contributions
             </h2>
 
-            <p className="mt-1 text-sm text-neutral-500">
+            <p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">
               {loading
                 ? "Loading contributions..."
                 : `${totalContributions.toLocaleString()} contributions`}
@@ -76,7 +76,7 @@ const Github = () => {
           </div>
 
           {/* PERIOD SELECTOR */}
-          <div className="flex items-center gap-1 rounded-lg bg-neutral-100 p-1">
+          <div className="flex items-center gap-1 rounded-lg bg-neutral-100 dark:bg-white/10 p-1">
             {[
               { label: "6 Months", value: "6m" },
               { label: "1 Year", value: "1y" },
@@ -86,8 +86,8 @@ const Github = () => {
                 onClick={() => setPeriod(item.value as Period)}
                 className={`rounded-md px-3 py-1.5 text-xs transition-colors ${
                   period === item.value
-                    ? "bg-white text-neutral-900 shadow-sm"
-                    : "text-neutral-500 hover:text-neutral-900"
+                    ? "bg-white text-neutral-900 shadow-sm dark:bg-[#2a2a2a] dark:text-[#ededed]"
+                    : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-[#ededed]"
                 }`}
               >
                 {item.label}
@@ -113,7 +113,7 @@ const Github = () => {
                       className="h-[11px] w-[11px] rounded-[2px] transition-opacity hover:opacity-70"
                       style={{
                         backgroundColor:
-                          colors[day.contributionLevel] ?? "#ebedf0",
+                          colors[day.contributionLevel] ?? "var(--gh-none)",
                       }}
                     />
                   ))}

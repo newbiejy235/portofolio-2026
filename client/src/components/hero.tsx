@@ -57,12 +57,12 @@ const Hero = () => {
         {/* Name */}
         <div className="flex items-center gap-2">
           <h1 className="font-mono">ADIF HALIM ALAMSYAH</h1>
-          <PawPrint size={16} color="#000000" strokeWidth={1.25} />
+          <PawPrint size={16} strokeWidth={1.25} />
         </div>
 
         {/* Location */}
         <div className="flex items-center gap-2 mb-10">
-          <Globe size={16} color="#000000" strokeWidth={1.25} />
+          <Globe size={16} strokeWidth={1.25} />
           <p className="text-[12px] font-light">West Java, Indonesia</p>
         </div>
 

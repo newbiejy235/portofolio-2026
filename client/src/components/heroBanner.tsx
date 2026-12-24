@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import api from "@/lib/api";
+import { useTheme } from "@/components/themeProvider";
 
 interface AudioData {
   mp_id: number;
@@ -12,6 +13,7 @@ interface AudioData {
 }
 
 const HeroBanner = () => {
+  const { toggleTheme } = useTheme();
   const [audio, setAudio] = useState<AudioData | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
 
@@ -177,12 +179,26 @@ const HeroBanner = () => {
             </div>
           )}
         </button>
-        <p className="text-left text-slate-400 text-[10px] font-mono mt-2">
-          Click banner!! or press{" "}
-          <kbd className="rounded border border-slate-500/40 px-1.5 py-0.5 text-slate-400">
-            SPACE
-          </kbd>
-        </p>
+        <div className="flex items-center justify-between gap-2 w-full">
+          <p className="text-left text-slate-400 text-[10px] font-mono mt-2">
+            Click banner!! or press{" "}
+            <kbd className="rounded border border-slate-500/40 px-1.5 py-0.5 text-slate-400">
+              SPACE
+            </kbd>
+          </p>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label="Change color mode"
+            className="cursor-pointer text-left text-slate-400 text-[10px] font-mono mt-2"
+          >
+            press{" "}
+            <kbd className="rounded border border-slate-500/40 px-1.5 py-0.5 text-slate-400">
+              D 
+            </kbd>
+            to change mode
+          </button>
+        </div>
       </div>
 
       {/* GAME-STYLE TUTORIAL */}

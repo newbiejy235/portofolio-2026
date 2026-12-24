@@ -34,11 +34,11 @@ const socialLinks = [
 const Footer = () => {
   return (
     <footer className="w-full ">
-      <div className="relative flex min-h-[110px] w-full flex-col items-center justify-center border-y border-black bg-[#fbfaf6] px-4 py-5 text-black">
+      <div className="relative flex min-h-[110px] w-full flex-col items-center justify-center border-y border-black dark:border-white/20 bg-[#fbfaf6] dark:bg-[#0f0f0f] px-4 py-5 text-black dark:text-[#ededed]">
 
         {/* Logo */}
         <div className="flex items-center justify-center gap-3">
-          <span className="h-px w-6 bg-black" />
+          <span className="h-px w-6 bg-black dark:bg-white/70" />
 
           <div className="flex flex-col items-center">
             <h2 className="text-[11px] font-medium uppercase tracking-[0.04em]">
@@ -49,7 +49,7 @@ const Footer = () => {
             </span>
           </div>
 
-          <span className="h-px w-6 bg-black" />
+          <span className="h-px w-6 bg-black dark:bg-white/70" />
         </div>
 
         {/* Social Media */}
@@ -61,7 +61,7 @@ const Footer = () => {
               target={social.name === "Email" ? undefined : "_blank"}
               rel="noopener noreferrer"
               aria-label={social.name}
-              className="text-black transition-all duration-200 hover:-translate-y-1 hover:text-neutral-500"
+              className="text-black dark:text-[#ededed] transition-all duration-200 hover:-translate-y-1 hover:text-neutral-500 dark:hover:text-neutral-400"
             >
               <FontAwesomeIcon
                 icon={social.icon}
@@ -72,7 +72,7 @@ const Footer = () => {
         </div>
 
         {/* Copyright */}
-        <p className="absolute bottom-1.5 right-2 text-[5px] tracking-tight text-black">
+        <p className="absolute bottom-1.5 right-2 text-[5px] tracking-tight text-black dark:text-[#ededed]">
           © newbiejy235 Copyright {new Date().getFullYear()}
         </p>
       </div>
