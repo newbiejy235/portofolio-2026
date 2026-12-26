@@ -96,16 +96,16 @@ const Hero = () => {
         </p>
 
         <div className="flex items-star gap-10 text-3xl mt-10">
-          <a href="https://github.com/newbiejy235">
+          <a className="hover:-translate-y-1 transition duration-150" href="https://github.com/newbiejy235">
             <FontAwesomeIcon icon={faGithub} />
           </a>
-          <a href="https://www.instagram.com/adif_portofolio/">
+          <a className="hover:-translate-y-1 transition duration-150" href="https://www.instagram.com/adif_portofolio/">
             <FontAwesomeIcon icon={faInstagram} />
           </a>
-          <a href="https://www.linkedin.com/in/adif-halim-alamsyah-283a7340b/">
+          <a className="hover:-translate-y-1 transition duration-150" href="https://www.linkedin.com/in/adif-halim-alamsyah-283a7340b/">
             <FontAwesomeIcon icon={faLinkedin} />
           </a>
-          <a href={`mailto:${email}?subject=${subject}&body=${body}`}>
+          <a className="hover:-translate-y-1 transition duration-150" href={`mailto:${email}?subject=${subject}&body=${body}`}>
             <FontAwesomeIcon icon={faGoogle} />
           </a>
         </div>

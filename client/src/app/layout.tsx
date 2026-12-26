@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { ThemeProvider } from "@/components/themeProvider";
 import "./globals.css";
+import ThemeBackground from "@/components/themeBackground";
 
 const jakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -39,7 +40,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="min-h-full flex flex-col">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <main className="relative min-h-screen w-full">
+            <ThemeBackground />
+            <div className="relative z-10">{children}</div>
+          </main>
+        </ThemeProvider>
       </body>
     </html>
   );
