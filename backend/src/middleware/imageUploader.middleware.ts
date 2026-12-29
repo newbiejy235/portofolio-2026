@@ -11,7 +11,7 @@ export const uploadImage = multer({
     if (file.mimetype.startsWith("image/")) {
       callback(null, true);
     } else {
-      callback(new Error("Hanya file audio yang di izinkan!"));
+      callback(new Error("Hanya file image yang di izinkan!"));
     }
   },
 }).single("image");

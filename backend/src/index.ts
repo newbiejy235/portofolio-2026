@@ -2,6 +2,7 @@ import express from "express";
 import badges from "./router/badges.routes";
 import audio from "./router/audio.routes";
 import image from "./router/image.routes";
+import project from "./router/project.routes";
 import test from "./test/cloudinary.test";
 import cors from "cors";
 import githubRoutes from "./router/github.route";
@@ -28,6 +29,7 @@ app.use("/api/github", githubRoutes);
 app.use("/badges", badges);
 app.use("/audio", audio);
 app.use("/images", image);
+app.use("/project", project);
 
 app.listen(PORT, () => {
   console.log(`listen on http://localhost:${PORT}`);

@@ -42,6 +42,29 @@ export const imageUploader = (
   });
 };
 
+export async function projectUploader(fileBuffer: Buffer[]) {
+  const uploadPromises = fileBuffer.map((file) => {
+    return new Promise<string>((resolve, reject) => {
+      // Upload buffer dari memoryStorage Multer ke Cloudinary
+      const stream = cloudinary.uploader.upload_stream(
+        { folder: "portofolio-2026/project",
+          resource_type : "image"
+         },
+        (error, result) => {
+          if (error || !result) return reject(error);
+
+          // Kembalikan bentuk objek sesuai schema
+          resolve(result.secure_url);
+        },
+      );
+      stream.end(file);
+    });
+  });
+
+  // Hasilnya langsung berupa array: [{ url: '...', publicId: '...' }, ...]
+  return await Promise.all(uploadPromises);
+}
+
 export const deleteUploader = (public_id: string) => {
   cloudinary.uploader
     .destroy(public_id, {

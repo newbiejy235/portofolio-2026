@@ -1,3 +1,4 @@
+import { sql } from "drizzle-orm";
 import {
   integer,
   pgTable,
@@ -32,4 +33,27 @@ export const aboutMe = pgTable("about", {
   img_url: text().notNull(),
   publicId: text().notNull(),
   status: status().default("inActive").notNull(),
+});
+
+export const project = pgTable("project", {
+  project_id: integer().primaryKey().generatedAlwaysAsIdentity().notNull(),
+  title: varchar({ length: 100 }).notNull(),
+  logo: varchar({ length: 255 }).notNull(),
+  cover: text().notNull(),
+  description: varchar({ length: 255 }).notNull(),
+  images: text("images")
+    .array()
+    .notNull()
+    .default(sql`'{}'::text[]`),
+
+  status: status().default("inActive").notNull(),
+  categories: text("categories")
+    .array()
+    .notNull()
+    .default(sql`'{}'::text[]`),
+    
+  preview: text("preview")
+    .array()
+    .notNull()
+    .default(sql`'{}'::text[]`),
 });
