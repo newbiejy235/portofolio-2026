@@ -59,3 +59,21 @@ export const project = pgTable("project", {
   githubUrl: text(),
   webUrl: text(),
 });
+
+export const galleryType = pgEnum("galleryType", ["image", "video"]);
+
+export const galerry = pgTable("galerry", {
+  galerry_id: integer().primaryKey().generatedAlwaysAsIdentity().notNull(),
+  type: galleryType().notNull(),
+  gallery_url: text().notNull(),
+  publicId: text().notNull(),
+  title: varchar({ length: 100 }).notNull(),
+  description: varchar({ length: 255 }).notNull(),
+});
+
+export const galerryCaraousel = pgTable("galerryCaraousel", {
+  caraousel_id: integer().primaryKey().generatedAlwaysAsIdentity().notNull(),
+  image_url: text().notNull(),
+  publicId: text().notNull(),
+  title: varchar({ length: 100 }).notNull(),
+});

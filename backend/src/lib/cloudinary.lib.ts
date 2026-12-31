@@ -42,6 +42,48 @@ export const imageUploader = (
   });
 };
 
+export const galleryImageUploader = (
+  fileBuffer: Buffer,
+): Promise<{ secure_url: string; public_id: string }> => {
+  return new Promise((resolve, reject) => {
+    const uploadStream = cloudinary.uploader.upload_stream(
+      {
+        folder: "portofolio-2026/gallery/image",
+        resource_type: "image",
+      },
+      (error, result) => {
+        if (error || !result) return reject(error);
+        resolve({
+          secure_url: result.secure_url,
+          public_id: result.public_id,
+        });
+      },
+    );
+    uploadStream.end(fileBuffer);
+  });
+};
+
+export const galleryVideoUploader = (
+  fileBuffer: Buffer,
+): Promise<{ secure_url: string; public_id: string }> => {
+  return new Promise((resolve, reject) => {
+    const uploadStream = cloudinary.uploader.upload_stream(
+      {
+        folder: "portofolio-2026/gallery/video",
+        resource_type: "video",
+      },
+      (error, result) => {
+        if (error || !result) return reject(error);
+        resolve({
+          secure_url: result.secure_url,
+          public_id: result.public_id,
+        });
+      },
+    );
+    uploadStream.end(fileBuffer);
+  });
+};
+
 export async function projectUploader(fileBuffer: Buffer[]) {
   const uploadPromises = fileBuffer.map((file) => {
     return new Promise<string>((resolve, reject) => {
