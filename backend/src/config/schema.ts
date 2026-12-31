@@ -51,9 +51,11 @@ export const project = pgTable("project", {
     .array()
     .notNull()
     .default(sql`'{}'::text[]`),
-    
+
   preview: text("preview")
     .array()
     .notNull()
     .default(sql`'{}'::text[]`),
+  githubUrl: text(),
+  webUrl: text(),
 });

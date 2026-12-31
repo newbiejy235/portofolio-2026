@@ -4,7 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Slide } from "@/lib/data";
 
-export default function Carousel({ slides, delay = 4000 }: { slides: Slide[]; delay?: number }) {
+export default function Carousel({
+  slides,
+  delay = 4000,
+}: {
+  slides: Slide[];
+  delay?: number;
+}) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const startX = useRef<number | null>(null);
@@ -23,7 +29,7 @@ export default function Carousel({ slides, delay = 4000 }: { slides: Slide[]; de
   if (n === 0) return null;
 
   const arrow =
-    "grid size-10 place-items-center rounded-full border border-slate-200 text-[#17262b] hover:bg-[#e8f0f1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2f6f7e]";
+    "grid size-10 place-items-center rounded-full border border-slate-200 text-[#17262b] cursor-pointer hover:-translate-y-0.5 hover:bg-[#e8f0f1] dark:hover:bg-black/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2f6f7e]";
 
   return (
     <section
@@ -65,12 +71,23 @@ export default function Carousel({ slides, delay = 4000 }: { slides: Slide[]; de
               aria-hidden={d !== 0}
               aria-label={s.title}
               onClick={() => !swiped.current && go(i)}
-              style={{ transform: `translateX(calc(-50% + ${d * 105}%)) scale(${d === 0 ? 1 : 0.88})` }}
+              style={{
+                transform: `translateX(calc(-50% + ${d * 105}%)) scale(${d === 0 ? 1 : 0.88})`,
+              }}
               className={`absolute left-1/2 top-0 h-full w-[78%] overflow-hidden rounded-2xl bg-slate-200 transition-all duration-500 motion-reduce:transition-none sm:w-[64%] ${
-                d === 0 ? "z-10 shadow-xl shadow-slate-900/20" : Math.abs(d) === 1 ? "opacity-50" : "pointer-events-none opacity-0"
+                d === 0
+                  ? "z-10 shadow-xl shadow-slate-900/20"
+                  : Math.abs(d) === 1
+                    ? "opacity-50"
+                    : "pointer-events-none opacity-0"
               }`}
             >
-              <img src={s.image} alt={s.title} draggable={false} className="size-full object-cover" />
+              <img
+                src={s.image}
+                alt={s.title}
+                draggable={false}
+                className="size-full object-cover"
+              />
             </button>
           );
         })}
@@ -78,8 +95,13 @@ export default function Carousel({ slides, delay = 4000 }: { slides: Slide[]; de
 
       {n > 1 && (
         <div className="mt-6 flex items-center justify-center gap-4">
-          <button type="button" className={arrow} onClick={() => go(active - 1)} aria-label="Sebelumnya">
-            <ChevronLeft size={18} />
+          <button
+            type="button"
+            className={arrow}
+            onClick={() => go(active - 1)}
+            aria-label="Sebelumnya"
+          >
+            <ChevronLeft className="dark:text-white" size={18} />
           </button>
           <div className="flex items-center gap-2">
             {slides.map((s, i) => (
@@ -93,8 +115,13 @@ export default function Carousel({ slides, delay = 4000 }: { slides: Slide[]; de
               />
             ))}
           </div>
-          <button type="button" className={arrow} onClick={() => go(active + 1)} aria-label="Berikutnya">
-            <ChevronRight size={18} />
+          <button
+            type="button"
+            className={arrow}
+            onClick={() => go(active + 1)}
+            aria-label="Berikutnya"
+          >
+            <ChevronRight className="dark:text-white" size={18} />
           </button>
         </div>
       )}
@@ -107,8 +134,10 @@ export default function Carousel({ slides, delay = 4000 }: { slides: Slide[]; de
             aria-hidden={i !== active}
             className={`col-start-1 row-start-1 transition-opacity duration-500 ${i === active ? "opacity-100" : "invisible opacity-0"}`}
           >
-            <h2 className="text-lg font-bold text-[#17262b]">{s.title}</h2>
-            <p className="mt-2 leading-relaxed text-slate-600">{s.description}</p>
+            <h2 className="text-lg font-bold text-[#17262b] dark:text-neutral-300">{s.title}</h2>
+            <p className="mt-2 leading-relaxed text-slate-600 dark:text-neutral-300">
+              {s.description}
+            </p>
           </div>
         ))}
       </div>

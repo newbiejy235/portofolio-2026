@@ -1,7 +1,20 @@
+import { Suspense } from "react";
 import Hero from "@/components/hero";
 import Navigation from "@/components/navigation";
 import NewCard from "@/components/project/newCard";
-import { projects } from "@/lib/data";
+import { getProjects } from "@/lib/data";
+
+async function ProjectGrid() {
+  const projects = await getProjects();
+
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 items-center justify-center gap-5 mx-5">
+      {projects.map((p) => (
+        <NewCard key={p.slug} data={p} />
+      ))}
+    </div>
+  );
+}
 
 const ProjectPage = () => {
   return (
@@ -12,11 +25,9 @@ const ProjectPage = () => {
           <Navigation />
         </div>
 
-        <div className="grid grid-cols-2 items-center justify-center gap-5 mx-5">
-          {projects.map((p) => (
-            <NewCard key={p.slug} data={p} />
-          ))}
-        </div>
+        <Suspense fallback={null}>
+          <ProjectGrid />
+        </Suspense>
       </div>
     </div>
   );
