@@ -73,7 +73,7 @@ const Footer = () => {
 
         {/* Copyright */}
         <p className="absolute bottom-1.5 right-2 text-[5px] tracking-tight text-black dark:text-[#ededed]">
-          © newbiejy235 Copyright {new Date().getFullYear()}
+          © newbiejy235 Copyright 2026
         </p>
       </div>
     </footer>
