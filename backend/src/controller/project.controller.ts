@@ -7,7 +7,8 @@ import { projectUploader, imageUploader } from "../lib/cloudinary.lib";
 export class ProjectManagement {
   addProject = async (req: Request, res: Response) => {
     try {
-      const { title, description, categories, preview } = req.body;
+      const { title, description, categories, preview, githubUrl, webUrl } =
+        req.body;
 
       // 1. Cek duplikasi title
       const [isExist] = await db
@@ -85,6 +86,8 @@ export class ProjectManagement {
           images: uploadedImages,
           categories: parsedCategories,
           preview: parsedPreview,
+          githubUrl: githubUrl,
+          webUrl: webUrl,
         })
         .returning();
 

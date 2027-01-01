@@ -1,3 +1,6 @@
+"use client";
+import Caraousel from "@/components/caraousel";
+import Gallery from "@/components/gallery";
 import Hero from "@/components/hero";
 import Navigation from "@/components/navigation";
 import React from "react";
@@ -10,6 +13,8 @@ const GalleryPage = () => {
         <div className="my-4">
           <Navigation />
         </div>
+        <Caraousel />
+        <Gallery />
       </div>
     </div>
   );
