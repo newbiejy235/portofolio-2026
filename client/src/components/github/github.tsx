@@ -50,12 +50,22 @@ const Github = () => {
     .flatMap((week) => week.contributionDays)
     .reduce((total, day) => total + day.contributionCount, 0);
 
-  const colors: Record<string, string> = {
+  // Light mode: semakin banyak kontribusi semakin hitam
+  const lightColors: Record<string, string> = {
     NONE: "var(--gh-none)",
-    FIRST_QUARTILE: "#c6f6d5",
-    SECOND_QUARTILE: "#86efac",
-    THIRD_QUARTILE: "#4ade80",
-    FOURTH_QUARTILE: "#16a34a",
+    FIRST_QUARTILE: "#d4d4d4",
+    SECOND_QUARTILE: "#a3a3a3",
+    THIRD_QUARTILE: "#525252",
+    FOURTH_QUARTILE: "#171717",
+  };
+
+  // Dark mode: semakin banyak kontribusi semakin putih
+  const darkColors: Record<string, string> = {
+    NONE: "var(--gh-none)",
+    FIRST_QUARTILE: "#404040",
+    SECOND_QUARTILE: "#737373",
+    THIRD_QUARTILE: "#b3b3b3",
+    FOURTH_QUARTILE: "#f5f5f5",
   };
 
   return (
@@ -76,7 +86,7 @@ const Github = () => {
           </div>
 
           {/* PERIOD SELECTOR */}
-          <div className="flex items-center gap-1 rounded-lg bg-neutral-100 dark:bg-white/10 p-1">
+          <div className="flex items-center gap-1 rounded-lg bg-neutral-100 p-1 dark:bg-white/10">
             {[
               { label: "6 Months", value: "6m" },
               { label: "1 Year", value: "1y" },
@@ -110,10 +120,12 @@ const Github = () => {
                     <div
                       key={day.date}
                       title={`${day.contributionCount} contributions on ${day.date}`}
-                      className="h-[11px] w-[11px] rounded-[2px] transition-opacity hover:opacity-70"
+                      className="h-[11px] w-[11px] rounded-[2px] transition-colors duration-200 hover:opacity-70"
                       style={{
-                        backgroundColor:
-                          colors[day.contributionLevel] ?? "var(--gh-none)",
+                        backgroundColor: `light-dark(
+                          ${lightColors[day.contributionLevel] ?? lightColors.NONE},
+                          ${darkColors[day.contributionLevel] ?? darkColors.NONE}
+                        )`,
                       }}
                     />
                   ))}
@@ -130,11 +142,16 @@ const Github = () => {
         {/* LEGEND */}
         <div className="flex items-center justify-end gap-1.5 text-[11px] text-neutral-400">
           Less
-          {Object.values(colors).map((color) => (
+          {Object.keys(lightColors).map((level) => (
             <div
-              key={color}
+              key={level}
               className="h-[11px] w-[11px] rounded-[2px]"
-              style={{ backgroundColor: color }}
+              style={{
+                backgroundColor: `light-dark(
+                  ${lightColors[level]},
+                  ${darkColors[level]}
+                )`,
+              }}
             />
           ))}
           More
