@@ -7,7 +7,7 @@ const inter = Inter({ subsets: ["latin"], weight: ["100", "400", "500", "600"] }
 const pinyon = Pinyon_Script({ subsets: ["latin"], weight: "400" });
 const cormorant = Cormorant_Garamond({ subsets: ["latin"], weight: "400" });
 
-const FORMSPREE_URL = "https://formspree.io/f/mpprogwn";
+const FORMSPREE_URL = "https://formspree.io/f/mljnvvoo";
 const H = 814;
 const LAYOUT = {
   desktop: {
@@ -33,7 +33,7 @@ type Props = {
 };
 
 export default function ContactEnvelope({
-  recipient = "Busines@gmail.com",
+  recipient = "adifhalim2009@gmail.com",
   stampSrc ="/f3c3b8743aff5fbeffa1f1aa95c0b794.png",
   sealSrc,
 }: Props) {
@@ -142,8 +142,8 @@ export default function ContactEnvelope({
           <p className="absolute top-[82px] font-medium tracking-[0.1em] text-[#5e3e28]" style={{ right: L.x, fontSize: mobile ? 20 : 15 }}>{date}</p>
           <textarea id="description" name="message" required className={`${box} absolute top-[148px] h-[150px] resize-none p-3 text-[#5e3e28]`} style={{ left: L.x, width: W - L.x * 2, fontSize: mobile ? 26 : 18 }} />
           <p role="status" className="absolute top-[312px] text-[22px] font-medium text-[#5e3e28]" style={{ left: L.x }}>
-            {status === "success" && "Pesan terkirim, makasih!"}
-            {status === "error" && "Gagal mengirim, coba lagi ya."}
+            {status === "success" && "thanks!"}
+            {status === "error" && "failed, try again."}
           </p>
         </div>
 
